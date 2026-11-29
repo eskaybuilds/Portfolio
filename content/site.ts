@@ -192,6 +192,7 @@ export const books: Book[] = [
   },
   { title: "Ikigai", author: "Héctor García and Francesc Miralles", kind: "non-technical", status: "to-read", isbn: "9780143130727", href: "https://www.amazon.com/s?k=9780143130727" },
   { title: "Designing Data-Intensive Applications", author: "Martin Kleppmann", kind: "technical", status: "to-read", isbn: "9781449373320", href: "https://www.amazon.com/s?k=9781449373320" },
+  { title: "The Power of Now", author: "Eckhart Tolle", kind: "non-technical", status: "to-read", isbn: "9781577314806", href: "https://www.amazon.com/s?k=9781577314806" },
   { title: "Deep Work", author: "Cal Newport", kind: "non-technical", status: "read", isbn: "9781455586691", href: "https://www.amazon.com/s?k=9781455586691" },
 ];
 

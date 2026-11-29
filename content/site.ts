@@ -167,3 +167,33 @@ export const skills: { group: string; items: string[] }[] = [
     items: ["Jest", "React Testing Library", "Git", "Docker", "CI/CD", "Figma"],
   },
 ];
+
+export type Book = {
+  title: string;
+  author: string;
+  kind: "technical" | "non-technical";
+  status: "to-read" | "reading" | "read";
+  isbn?: string; // cover comes from Open Library by ISBN
+  cover?: string; // cover image URL, for books with no ISBN
+  href: string; // where to get the book
+};
+
+// The Library link appears in the menu once this list has an entry.
+export const books: Book[] = [
+  { title: "Outliers", author: "Malcolm Gladwell", kind: "non-technical", status: "reading", isbn: "9780316017930", href: "https://www.amazon.com/s?k=9780316017930" },
+  { title: "Atomic Habits", author: "James Clear", kind: "non-technical", status: "reading", isbn: "9780735211292", href: "https://www.amazon.com/s?k=9780735211292" },
+  {
+    title: "The Ultimate Guide to React Native Optimization (2026)",
+    author: "Callstack",
+    kind: "technical",
+    status: "reading",
+    cover: "https://www.callstack.com/assets/6a315dd8535aacc950b0e2ee_Performance-Guide-OG.jpg",
+    href: "https://www.callstack.com/ebooks/the-ultimate-guide-to-react-native-optimization",
+  },
+  { title: "Ikigai", author: "Héctor García and Francesc Miralles", kind: "non-technical", status: "to-read", isbn: "9780143130727", href: "https://www.amazon.com/s?k=9780143130727" },
+  { title: "Designing Data-Intensive Applications", author: "Martin Kleppmann", kind: "technical", status: "to-read", isbn: "9781449373320", href: "https://www.amazon.com/s?k=9781449373320" },
+  { title: "Deep Work", author: "Cal Newport", kind: "non-technical", status: "read", isbn: "9781455586691", href: "https://www.amazon.com/s?k=9781455586691" },
+];
+
+// Web3Forms access key for book recommendations. Public by design: it only lets people send you email.
+export const booksFormKey = "033652fc-5abb-41e7-8c0c-a38dda157a4f";

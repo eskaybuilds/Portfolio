@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import Link from "next/link";
-import { projects, site } from "@/content/site";
+import { books, projects, site } from "@/content/site";
 import { getPosts } from "@/lib/blog";
 import { SiteMenu } from "./site-menu";
 import { ThemeToggle } from "./theme-toggle";
@@ -39,6 +39,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     ...(projects.length > 0 ? [{ label: "Projects", href: "/projects" }] : []),
     // The blog is linked only once content/blog has a published post.
     ...((await getPosts()).length > 0 ? [{ label: "Blog", href: "/blog" }] : []),
+    ...(books.length > 0 ? [{ label: "Library", href: "/library" }] : []),
     { label: "About", href: "/about" },
     { label: "Contact", href: "/#contact" },
   ];

@@ -33,6 +33,13 @@ export const experience: Role[] = [
     line: "Led a biometric security feature for the Coronation Wealth app and designed its progressive onboarding flow; work with product, design and backend teams on mobile wealth-management journeys.",
   },
   {
+    company: "SwiftPrint",
+    role: "Founder & Engineer",
+    label: "Own venture, part-time",
+    dates: "Mar 2026 to present",
+    line: "Founded and built an online print-commerce platform for Nigeria as its sole engineer: NestJS API, Next.js storefront and admin console, with server-side kobo pricing, payments and a double-entry ledger.",
+  },
+  {
     company: "Peerdict",
     role: "Senior Backend Engineer",
     label: "Contract, part-time",

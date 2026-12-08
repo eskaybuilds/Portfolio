@@ -1,0 +1,43 @@
+export const meta = {
+  company: "SwiftPrint",
+  title: "print commerce for Nigeria, built end to end",
+  summary:
+    "I founded SwiftPrint and built it alone: configure a print product, see an instant price, upload artwork, pay and track delivery.",
+  role: "Founder & Engineer (own venture, part-time)",
+  period: "Mar 2026 to present",
+  stack: ["NestJS", "Fastify", "Next.js", "PostgreSQL", "TypeORM", "Redis/Bull", "TanStack Query"],
+  order: 0,
+};
+
+## The problem
+
+Buying print in Nigeria is an offline transaction. You find a printer by referral, the price is negotiated per job, artwork moves over WhatsApp, and the only order status is calling to ask whether it is ready.
+
+The printing itself is fine. The commerce around it is broken. SwiftPrint's bet is that the price must appear before the conversation does: a customer configures a product and sees a real, correct price instantly.
+
+## My role
+
+I founded SwiftPrint and I am its only engineer. I designed and built the NestJS (Fastify) API, the Next.js storefront and the admin console, from the first commit to a live storefront.
+
+## What I built
+
+- Catalogue, configuration-aware pricing, cart, orders, delivery quoting and passwordless authentication, on PostgreSQL, TypeORM, Redis/Bull and S3.
+- Payments with webhook handling, queued charge reconciliation and a double-entry ledger.
+- Typed API clients generated from the backend's OpenAPI spec. The frontends use TanStack Query, React Hook Form and Zod.
+- More than 100 backend test files.
+
+## Decisions and trade-offs
+
+**Money is integer kobo.** Prices are stored as whole kobo in `bigint` columns and only become naira at the API edge. Minor units remove a whole class of rounding errors, and they also caught a quieter bug: the database driver returns `bigint` as a string, so adding two prices could concatenate them instead of summing.
+
+**The server is the only source of price.** The browser can display a price but never submit one. One pricing function serves the quote endpoint, add-to-cart and order creation, so the price a customer sees and the price they are charged come from the same code path. Prices are then locked onto the order, so a later catalogue change never alters a placed order.
+
+**A price ladder prices the whole run.** Print is priced by run, not by item: 500 business cards cost less each than 100. Ladder rows hold line totals, and quantities between them are interpolated in integer arithmetic. Each product also declares which quantities are legal (fixed options, whole packs, or a range), and a quantity outside them is refused with the legal alternatives rather than silently adjusted.
+
+**Products are configurable, not fixed SKUs.** A product declares specifications, such as size, paper and lamination, each with options. A new paper stock is data, not code.
+
+**First-party now, marketplace-ready.** SwiftPrint does its own printing at launch, which keeps quality and margin under control. Every order item can still answer "who is producing this?", so onboarding outside print shops later does not mean migrating a live orders table.
+
+## Outcome
+
+The storefront is live at [swiftprint.ng](https://www.swiftprint.ng).

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getCaseStudies } from "@/lib/case-studies";
 import { CaseStudyList, PageHeader } from "../section";
 
-const description = "Case studies: what I built, and the decisions behind it.";
+const description = "Case studies: what I built and the decisions behind it.";
 
 export const metadata: Metadata = {
   title: "Work",

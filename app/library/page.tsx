@@ -49,7 +49,7 @@ export default function LibraryIndex() {
                     <h3 className="mt-2 text-lg">{book.title}</h3>
                     <p className="mt-1 text-muted">{book.author}</p>
                     <a href={book.href} rel="noopener" className={`${link} mt-3 inline-block py-1 font-semibold`}>
-                      Get it<span className="sr-only">: {book.title}</span> →
+                      Find it<span className="sr-only">: {book.title}</span> →
                     </a>
                   </div>
                 </li>

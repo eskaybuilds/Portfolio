@@ -13,13 +13,13 @@ export default async function Home() {
     {
       id: "work",
       title: "Selected work",
-      blurb: "Case studies: what I built, and the decisions behind it.",
+      blurb: "Case studies: what I built and the decisions behind it.",
       body: <CaseStudyList items={caseStudies} />,
     },
     {
       id: "experience",
       title: "Experience",
-      blurb: "Every role, with its employment type. Several overlap.",
+      blurb: "Every role I've held. Some ran in parallel.",
       body: (
         <ol>
           {experience.map((job) => (

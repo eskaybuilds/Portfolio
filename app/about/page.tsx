@@ -55,7 +55,7 @@ export default function About() {
         ))}
       </ol>
 
-      <h2 className="mt-14 text-2xl">Get in touch</h2>
+      <h2 className="mt-14 text-2xl">Contact</h2>
       <ul className="mt-5 flex flex-wrap gap-6">
         <li>
           <a href={`mailto:${site.email}`} className={`${link} py-2`}>

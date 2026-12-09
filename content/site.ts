@@ -4,9 +4,9 @@ export const site = {
   url: "https://eskaybuilds.github.io",
   name: "Sikiru Razak",
   location: "Lagos, Nigeria",
-  title: "Senior Mobile Engineer (React Native), fintech",
+  title: "Senior Product Engineer, fintech",
   positioning:
-    "I build React Native apps for fintech products, and I know how money moves: I designed and built a ledger and payment reconciliation backend end to end.",
+    "I build software for businesses, mostly in fintech: mobile apps, web products and the payment systems behind them.",
   email: "sikirurazak1@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/eskaybuilds" },
@@ -50,7 +50,7 @@ export const experience: Role[] = [
     company: "Kargoplex",
     role: "Mobile Engineer",
     label: "Full-time",
-    dates: "Mar 2025 to Jun 2026",
+    dates: "Mar 2025 to Mar 2026",
     line: "Shipper and Forwarder apps: shipment tracking and booking, payment gateway integration with idempotency safeguards, offline caching and synchronisation.",
   },
   {
@@ -123,7 +123,7 @@ export const projects: { name: string; tags: string[]; line: string; href: strin
   {
     name: "React Native shipment app",
     tags: ["Expo", "TypeScript"],
-    line: "Shipment app built with Expo and Expo Router.",
+    line: "Courier app with login, a searchable shipment list with status filters, a scan tab and a wallet; Expo Router tabs, and components tested with Jest.",
     href: "https://github.com/eskaybuilds/react-native-shipment-app",
   },
   {
@@ -135,7 +135,7 @@ export const projects: { name: string; tags: string[]; line: string; href: strin
   {
     name: "Payment processor service",
     tags: ["Go"],
-    line: "Standalone payment processor service.",
+    line: "Standalone payment service in Go with a hexagonal design: Gin handlers, and payment processors and storage behind interfaces so either can be swapped, with unit-tested core logic.",
     href: "https://github.com/eskaybuilds/payment-processor-service",
   },
   {

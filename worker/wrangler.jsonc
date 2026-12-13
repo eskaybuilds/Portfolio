@@ -1,0 +1,10 @@
+{
+  "name": "now-playing",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "kv_namespaces": [
+    // From: npx wrangler kv namespace create SPOTIFY. Not a secret.
+    { "binding": "SPOTIFY", "id": "4163b8cfbbf54ed3aea29b46ee3e9419" }
+  ]
+}

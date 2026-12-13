@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import Link from "next/link";
-import { books, projects, site } from "@/content/site";
+import { books, nowPlayingUrl, projects, site } from "@/content/site";
 import { getPosts } from "@/lib/blog";
+import { NowPlaying } from "./now-playing";
 import { SiteMenu } from "./site-menu";
 import { ThemeToggle } from "./theme-toggle";
 import "./globals.css";
@@ -96,6 +97,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </ul>
           </div>
         </footer>
+        {nowPlayingUrl && <NowPlaying url={nowPlayingUrl} />}
       </body>
     </html>
   );

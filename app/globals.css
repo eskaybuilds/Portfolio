@@ -26,6 +26,56 @@
   --link: #1d4ed8;
 }
 
+/* The Spotify cassette keeps its own colours in both themes. */
+.spotify {
+  color-scheme: dark;
+  --link: #1ed760;
+}
+
+/* Only one of the cassette and its icon shows at a time; visibility also takes the other out of the tab order. */
+.foldable {
+  transform-origin: bottom right;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    opacity 0.2s;
+}
+
+.foldable[data-folded="true"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: perspective(800px) scale(0.2) rotateX(-80deg);
+  transition:
+    transform 0.25s ease-in,
+    opacity 0.25s,
+    visibility 0s 0.25s;
+}
+
+.reel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.reel[data-playing="true"] {
+  animation: reel 4s linear infinite;
+}
+
+@keyframes reel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foldable,
+  .foldable[data-folded="true"] {
+    transition: none;
+  }
+
+  .reel[data-playing="true"] {
+    animation: none;
+  }
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-surface: var(--surface);

@@ -15,6 +15,9 @@ export const site = {
   ],
 };
 
+// Address of the Cloudflare Worker in worker/. The "Currently vibing to" cassette appears on every page once this is set.
+export const nowPlayingUrl = "https://now-playing.spotify-portfolio-plugin.workers.dev";
+
 type Role = {
   company: string;
   role: string;
